@@ -1,0 +1,7 @@
+boto3==1.37.38
+google-cloud-storage==3.0.0
+kafka-python==2.2.11
+orjson==3.10.15
+pandas==2.0.3
+python-dotenv==1.0.1
+s3fs==0.4.2
