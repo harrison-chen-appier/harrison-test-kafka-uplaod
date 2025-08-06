@@ -22,8 +22,8 @@ class BatchKafkaSender:
         """Initialize the batch sender with optimized producer settings."""
         self.topic = topic
         self.producer = self._create_optimized_producer(bootstrap_servers)
-        print(f"created producer for topic: {topic}")
-        print(f"using bootstrap servers: {bootstrap_servers}")
+        # print(f"created producer for topic: {topic}")  # Disabled for performance
+        # print(f"using bootstrap servers: {bootstrap_servers}")  # Disabled for performance
 
     def _create_optimized_producer(self, bootstrap_servers: str) -> KafkaProducer:
         """Create a Kafka producer optimized for batch sending using .env settings."""
@@ -40,8 +40,8 @@ class BatchKafkaSender:
             'key_serializer': lambda k: k,
             'acks': os.getenv('KAFKA_ACKS', 'all'),
             'retries': int(os.getenv('KAFKA_RETRIES', '3')),
-            'batch_size': int(os.getenv('KAFKA_BATCH_SIZE_BYTES', '16384')),
-            'linger_ms': int(os.getenv('KAFKA_LINGER_MS', '100')),
+            'batch_size': int(os.getenv('KAFKA_BATCH_SIZE_BYTES', '65536')),  # Increased from 16384
+            'linger_ms': int(os.getenv('KAFKA_LINGER_MS', '5')),  # Reduced from 100 for faster batching
             'buffer_memory': int(os.getenv('KAFKA_BUFFER_MEMORY', '134217728')),
             'compression_type': os.getenv('KAFKA_COMPRESSION_TYPE', 'gzip'),
             'max_in_flight_requests_per_connection': int(os.getenv('KAFKA_MAX_IN_FLIGHT_REQUESTS', '1')),
@@ -82,12 +82,12 @@ class BatchKafkaSender:
             Number of successfully sent messages
         """
         if not messages:
-            print("No messages to send")
-            logger.info("No messages to send")
+            # print("No messages to send")  # Disabled for performance
+            # logger.info("No messages to send")  # Disabled for performance
             return 0
 
-        print(f"Sending batch of {len(messages)} messages to Kafka")
-        logger.info(f"Sending batch of {len(messages)} messages to Kafka")
+        # print(f"Sending batch of {len(messages)} messages to Kafka")  # Disabled for performance
+        # logger.info(f"Sending batch of {len(messages)} messages to Kafka")  # Disabled for performance
 
         for attempt in range(max_retries):
             try:
