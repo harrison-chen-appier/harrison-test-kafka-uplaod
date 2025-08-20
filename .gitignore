@@ -73,3 +73,6 @@ test_*.py
 # Backup files
 *.backup
 *.bak
+
+# token files
+.secret/*

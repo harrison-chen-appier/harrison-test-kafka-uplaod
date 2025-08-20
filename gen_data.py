@@ -17,8 +17,11 @@ def base_common(index, appier_id, cookie, idfa, timestamp_base):
         ".received.local": timestamp_base + 270,
         ".trigger": True,
         "app": "aiqua",
-        "appier_app_id": "f8c5338dd7372205f44b",
-        "appier_device_id": f"aq:f8c5338dd7372205f44b:ios:{appier_id}",
+        "appier_app_id": "85aefa36f3f97d8233be",
+        "appier_device_id": f"aq:85aefa36f3f97d8233be:ios:{appier_id}",
+        "appier_device_id_v2": f"aq:85aefa36f3f97d8233be:ios:{appier_id}",
+        "partition_key": f"appier_device_id:aq:85aefa36f3f97d8233be:ios:{appier_id}",
+        "source_id": "aq:85aefa36f3f97d8233be:ios",
         "bucket": "",
         "ce": {},
         "close": True,
@@ -41,8 +44,8 @@ def base_common(index, appier_id, cookie, idfa, timestamp_base):
         "passive": "0",
         "platform": "ios",
         "producer": "qgraph-device-backend",
-        "project": "kr-qa-test-api.appier.app",
-        "project_id": 382161,
+        "project": "aiquasdk.prd.com",
+        "project_id": 380277,
         "random-cookie": "0",
         "received": timestamp_base + 195,
         "response": "",
@@ -103,7 +106,7 @@ def generate_round_data(round_num, appier_id_start, line_per_file, timestamp_bas
                 # Generate different patterns based on round_index
                 if round_index == 0:  # 1st round - like first line of template
                     cv = {
-                        "special_key": f"new_test_{line_per_file}",
+                        "special_key": f"aug_20_har_gen_{line_per_file}",
                         "age": 20,
                         "app_version": "7.32.3",
                         "appier_id": appier_id,
@@ -162,7 +165,7 @@ def generate_round_data(round_num, appier_id_start, line_per_file, timestamp_bas
                 elif round_index == 2:  # 3rd round - with phone_no
                     phone_no = f"0102{appier_id}"
                     cv = {
-                        "special_key": f"test_{line_per_file}",
+                        "special_key": f"aug_20_har_gen_{line_per_file}",
                         "age": 30,
                         "phone_no": phone_no,
                         "app_version": "7.32.3",
@@ -184,7 +187,7 @@ def generate_round_data(round_num, appier_id_start, line_per_file, timestamp_bas
                     phone_no = f"0102{appier_id}"
                     email = f"maaaaaa_{appier_id}@test.com.tw"
                     cv = {
-                        "special_key": f"test_{line_per_file}",
+                        "special_key": f"aug_20_har_gen_{line_per_file}",
                         "age": 40,
                         "phone_no": phone_no,
                         "email": email,
@@ -208,7 +211,7 @@ def generate_round_data(round_num, appier_id_start, line_per_file, timestamp_bas
                     email = f"maaaaaa_{appier_id}@test.com.tw"
                     user_id = f"mxxx_{appier_id}"
                     cv = {
-                        "special_key": f"test_{line_per_file}",
+                        "special_key": f"aug_20_har_gen_{line_per_file}",
                         "age": 50,
                         "phone_no": phone_no,
                         "email": email,
@@ -232,7 +235,7 @@ def generate_round_data(round_num, appier_id_start, line_per_file, timestamp_bas
 
         print(f"Generated file {filename} (round {round_index + 1}/8) with {line_per_file} lines")
         print(f"  Appier_id range: {appier_id_start} - {appier_id_start + line_per_file - 1}")
-        print(f"  Special_key: test_{line_per_file}")
+        print(f"  Special_key: aug_20_har_gen_{line_per_file}")
 
         # Upload to GCS if bucket is specified
         if gcs_bucket:

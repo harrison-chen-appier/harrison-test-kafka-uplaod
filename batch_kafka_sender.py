@@ -33,6 +33,11 @@ class BatchKafkaSender:
         sasl_username = os.getenv('KAFKA_SASL_USERNAME')
         sasl_password = os.getenv('KAFKA_SASL_PASSWORD')
 
+        # Get SSL certificate settings
+        ssl_cafile = os.getenv('KAFKA_AEP_STG_SSL_CAFILE')
+        ssl_certfile = os.getenv('KAFKA_AEP_STG_SSL_CERTFILE')
+        ssl_keyfile = os.getenv('KAFKA_AEP_STG_SSL_KEYFILE')
+
         # Build producer config
         producer_config = {
             'bootstrap_servers': bootstrap_servers,
@@ -40,11 +45,11 @@ class BatchKafkaSender:
             'key_serializer': lambda k: k,
             'acks': os.getenv('KAFKA_ACKS', 'all'),
             'retries': int(os.getenv('KAFKA_RETRIES', '3')),
-            'batch_size': int(os.getenv('KAFKA_BATCH_SIZE_BYTES', '65536')),  # Increased from 16384
-            'linger_ms': int(os.getenv('KAFKA_LINGER_MS', '5')),  # Reduced from 100 for faster batching
-            'buffer_memory': int(os.getenv('KAFKA_BUFFER_MEMORY', '134217728')),
+            'batch_size': int(os.getenv('KAFKA_BATCH_SIZE_BYTES', '131072')),  # Increased to 128KB
+            'linger_ms': int(os.getenv('KAFKA_LINGER_MS', '1')),  # Reduced to 1ms for faster batching
+            'buffer_memory': int(os.getenv('KAFKA_BUFFER_MEMORY', '268435456')),  # Increased to 256MB
             'compression_type': os.getenv('KAFKA_COMPRESSION_TYPE', 'gzip'),
-            'max_in_flight_requests_per_connection': int(os.getenv('KAFKA_MAX_IN_FLIGHT_REQUESTS', '1')),
+            'max_in_flight_requests_per_connection': int(os.getenv('KAFKA_MAX_IN_FLIGHT_REQUESTS', '1')),  # Must be 1 for idempotent producer
             'request_timeout_ms': int(os.getenv('KAFKA_REQUEST_TIMEOUT_MS', '60000')),
             'delivery_timeout_ms': int(os.getenv('KAFKA_DELIVERY_TIMEOUT_MS', '300000')),
             'enable_idempotence': os.getenv('KAFKA_ENABLE_IDEMPOTENCE', 'true').lower() == 'true',
@@ -67,6 +72,14 @@ class BatchKafkaSender:
             if security_protocol == 'SASL_SSL':
                 producer_config['sasl_plain_username'] = sasl_username
                 producer_config['sasl_plain_password'] = sasl_password
+
+            # Add SSL certificate configuration if available
+            if ssl_cafile and os.path.exists(ssl_cafile):
+                producer_config['ssl_cafile'] = ssl_cafile
+            if ssl_certfile and os.path.exists(ssl_certfile):
+                producer_config['ssl_certfile'] = ssl_certfile
+            if ssl_keyfile and os.path.exists(ssl_keyfile):
+                producer_config['ssl_keyfile'] = ssl_keyfile
 
         return KafkaProducer(**producer_config)
 

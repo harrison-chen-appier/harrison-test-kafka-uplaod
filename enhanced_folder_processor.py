@@ -26,7 +26,7 @@ def transform_euu_data(data: dict, dest_project_name: str, dest_project_id: int)
     data["app"] = "backfill"
     data["project"] = dest_project_name
     data["project_id"] = dest_project_id
-    data[".pid"] = data.get("pid", "")
+    # data[".pid"] = data.get("pid", "")
     return data
 
 
@@ -121,7 +121,7 @@ def process_line_batch(line_batch, dest_project_name, dest_project_id, producer,
         sleep_time = batch_row_count / rate_limit
         # Reduce sleep time to achieve higher throughput
         sleep_time = sleep_time * 0.5  # Reduce sleep by 50% for higher rate
-        time.sleep(sleep_time)
+        time.sleep(20)
 
     return batch_row_count, batch_messages_sent, batch_ce_count
 
@@ -261,6 +261,7 @@ def process_single_file_enhanced(
                 use_batch_sender=True,
                 rate_limit=None  # We'll handle rate limiting manually
             )
+            print(f"AAAAASKKKK {batch_row_count}")
 
             file_row_count += batch_row_count
             file_ce_count += batch_ce_count
@@ -271,7 +272,7 @@ def process_single_file_enhanced(
                 if sleep_time > 0:
                     # Reduce sleep time to achieve higher throughput
                     sleep_time = sleep_time * 0.6  # Reduce sleep by 40% for higher rate
-                    time.sleep(sleep_time)
+                    time.sleep(20)
 
             # Progress indicator every 10000 rows (reduced from 5000 for better performance)
             if file_row_count % 10000 == 0 and rate_controller:
